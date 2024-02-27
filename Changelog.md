@@ -23,3 +23,31 @@
 
 ### Backward Incompatible Changes
 - `exec_agent` was renamed to `exec_node` in exec node config, if your specs have `configOverrides` please rename fields accordingly.
+
+## 0.5.0
+YT-19456: JobController config refactor pt.2 JRM now has its own config
+
+### Configs diff:
+New config path ```"job_resource_manager"``` has been added to the cluster node configs (both static and dynamic). Following options were moved there from ```"exec_node/job_controller"```:
+- ```"resource_limits"``` -- static
+- ```"cpu_model"``` -- static
+- ```"start_port"``` -- static
+- ```"port_count"``` -- static
+- ```"port_set"``` -- static
+- ```"cpu_to_vcpu_factor"``` -- static and dynamic
+- ```"enable_cpu_to_vcpu_factor"``` -- dynamic
+- ```"cpu_model_to_cpu_to_vcpu_factor"``` -- dynamic
+- ```"profiling_period"``` -- copied to dynamic, not moved
+- ```"memory_pressure_detector"``` -- dynamic
+- ```"mapped_memory_controller"``` -- dynamic
+- ```"free_memory_watermark"``` -- dynamic
+
+
+## 0.4.1
+- [k8s] Change query tracker image for proper interaction with files
+
+## 0.4.0
+- [k8s] YT-18987: Fix full update algorithm and clear update status after `impossibleToStart` state
+
+## 0.3.1
+- [k8s] fix make helm-minikube-install
